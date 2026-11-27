@@ -1,0 +1,75 @@
+{
+  "slug": "blog-ribbon-oem-colour-fastness-washing-shrinkage-dimensional-stability-performance-specification-brand-procurement-guide-2026-11-27-pm2",
+  "title": "Ribbon Colour Fastness and Shrinkage Performance Specification",
+  "meta_desc": "Buyer guide to ribbon colour fastness and shrinkage: ISO and AATCC test methods, exposure levels, acceptable grades, and how to write the order clause.",
+  "og_desc": "A ribbon that passes a wash test can still fail in the market. How to specify colour fastness and shrinkage with ISO and AATCC methods, exposure levels and grades that a mill can work to.",
+  "tw_desc": "Ribbon colour fastness and shrinkage guide for brand buyers: ISO/AATCC methods, wash and light exposure, acceptable grades, and how to write it into the order.",
+  "section": "B2B Ribbon Performance Testing and Specification",
+  "keywords": [
+    "ribbon colour fastness specification",
+    "ribbon washing fastness test method",
+    "ribbon light fastness grade",
+    "ribbon shrinkage tolerance",
+    "ribbon dimensional stability specification",
+    "ISO 105 wash fastness ribbon",
+    "AATCC fastness ribbon test",
+    "ribbon rub fastness abrasion",
+    "polyester ribbon colour fastness",
+    "disperse dye ribbon wash fastness",
+    "ribbon colour fastness testing lab",
+    "ribbon wash cycle testing specification",
+    "ribbon heat shrinkage setting",
+    "branded ribbon procurement specification",
+    "ribbon quality testing buyer guide",
+    "ribbon care labelling washability",
+    "gift ribbon washable specification",
+    "pet accessory ribbon wash fastness"
+  ],
+  "kpi": "The core idea of this guide: a fastness grade only means something when the method, the exposure and the scale are all named. Specify 'grade 4 to ISO 105-C06 at domestic severity, three cycles, on the finished decorated ribbon' and a mill can run to it. Specify 'good colour fastness' and you will get a different answer every time, and you will get it late.",
+  "toc": [
+    ["why", "Why Colour Fastness Is a Specification Problem, Not a Quality Complaint"],
+    ["what", "What Colour Fastness Actually Measures"],
+    ["method", "Choosing a Method That Both Sides Can Agree On"],
+    ["rating", "What Ratings Are Realistic for Dyed Polyester Ribbon"],
+    ["shrinkage", "Dimensional Stability and the Shrinkage That Follows the Wash"],
+    ["writing", "Writing the Clause Into the Purchase Order"],
+    ["sampling", "Sampling and Test Reporting That Actually Help"],
+    ["practical", "Practical Guidance by End Use"],
+    ["prevention", "Preventing Failures Rather Than Detecting Them"],
+    ["faq", "Frequently Asked Questions"]
+  ],
+  "faq": [
+    [
+      "What is a good colour fastness grade for decorative ribbon?",
+      "For most decorative and branded ribbon applications, a minimum grade of 4 on the ISO or AATCC scale is a sensible default for wash fastness under domestic severity, and a grade of 5 or better for light fastness under moderate exposure where the ribbon is displayed for extended periods. The correct number nonetheless depends entirely on what the ribbon will actually experience. A ribbon used in a gift box that is opened and closed repeatedly, and never washed, needs a rub fastness requirement rather than a wash requirement, and specifying a demanding wash grade for it adds cost without protecting the buyer from the failure that will actually occur, which is abrasion at the fold. The right approach is to specify the property that matches the exposure, and to resist specifying every property at maximum severity simply because it is possible."
+    ],
+    [
+      "How many wash cycles should a ribbon be tested for?",
+      "Three cycles is the practical minimum for most washable applications, and five is better where the ribbon will see repeated laundering over its life. Single-cycle testing is close to meaningless for retail purposes, because colour failure in polyester dye systems is very often progressive rather than abrupt. A ribbon that passes one domestic wash and shows a visible shift by the third cycle will pass your specification and fail in the market, which is the specific failure a buyer is trying to avoid. The marginal cost of the additional cycles is small because the sample is the same sample and the labour is the same; the marginal cost of discovering the problem later is a returned or discounted product line."
+    ],
+    [
+      "Should fastness be tested on the greige ribbon or the finished decorated ribbon?",
+      "On the finished decorated ribbon, and this is worth specifying explicitly because the default assumption is often the other way round. Decoration introduces heat, tension and chemistry that the base material was never tested under. Printing, foil stamping, edge cutting, ultrasonic cutting and adhesive backing all change the material, and each can degrade a fastness result that looked excellent on the greige. Testing on the greige measures the dye, and the dye is not what the customer sees. The one legitimate exception is where the decoration is applied in a way that covers the fault entirely, and the buyer explicitly accepts the risk; that should be a conscious decision recorded in the specification, not an accidental default."
+    ],
+    [
+      "Can any mill achieve grade 5 on every colour?",
+      "Not every colour in every range, and a supplier who claims to is either quoting a narrower range than they will supply or describing capability rather than typical performance. Dark, saturated shades are consistently harder to stabilise than mid-tones and pastels, because a high concentration of disperse dye in the fibre is harder to fix and more vulnerable to surface loss under abrasion. The practical question to ask a mill is which grades they hold for which specific colours in the range you intend to buy, with the method named. A supplier who answers that question precisely with a short list and a documented test programme is more reliable than one who answers yes to everything."
+    ],
+    [
+      "Does ribbon shrinkage matter if the ribbon is never washed?",
+      "Sometimes, and the reason is not always washing. Heat-setting is the other major source of dimensional change, and a great deal of ribbon is exposed to heat without ever seeing water: through hot-melt or ultrasonic bonding during assembly, through ironing or heat pressing during garment or gift production, through the dwell of a laminating or packaging process, and through transport in a hot vehicle where a tightly wound roll can take a set. A buyer whose assembly process applies heat should specify a shrinkage or heat-stability requirement even for a ribbon that will never be washed, because the assembly line is where the length will change and where the cost of discovering it is highest."
+    ],
+    [
+      "How should a buyer handle a fastness claim on a delivered lot?",
+      "By having the process written down before it is needed. The purchase order should state which method and severity governs the claim, that dispute material is tested by an agreed independent laboratory, how the cost is allocated depending on the result, and the commercial remedy for each outcome, which typically covers replacement, credit or rework for a confirmed failure. This clause is a standard part of a quality agreement and costs nothing to include. It is worth remembering that fastness claims are unusual, and when they do occur they are usually a specification problem rather than a supplier problem, which is another reason to keep the specification, the reports and the samples."
+    ],
+    [
+      "Does the order of testing matter when several tests are needed?",
+      "Yes, and it is a detail that catches suppliers out. Each test consumes or alters the sample. A ribbon that has been rubbed, washed and light-exposed cannot then be tested for shrinkage, because the conditioning history is no longer the one the shrinkage standard assumes. The correct practice, and it is standard in textile testing, is to take a separate specimen for each test from the same lot, and to specify that in the testing instruction. Any report should identify each specimen and its test. A single specimen used for all four tests will produce a fastness result that is technically defensible and practically unreliable, and it is worth a buyer checking this on a report that arrives suspiciously complete."
+    ],
+    [
+      "Why does the same colour sometimes fail on the next order?",
+      "Almost always because something upstream changed and was not recorded. The usual causes are a change of yarn supplier or yarn lot, a change of dye house or a different dye lot within the same dye house, a change in the finish or softener, a different loom or a different construction, or a change in the decoration process. None of these is unusual in an ongoing programme, and none is inherently a problem, but each of them can move a fastness result. This is precisely why the retained dye recipe and process settings matter, and why the specification should state what changes trigger a retest. A supplier who can explain a result change and adjust the process in response is doing the job properly; a supplier who cannot is the one you need to watch."
+    ]
+  ]
+}
