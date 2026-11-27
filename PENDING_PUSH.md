@@ -1,7 +1,20 @@
 # Pending Manual Push
 
-- **Status**: ✅ CLEARED — 2026-11-27 cron (08:00 AM + 13:00 PM slots), ribbonbow123.
-  Both articles published and live (HTTP 200); LOCAL-ONLY = 0; nothing pending.
+- **Status**: ✅ CLEARED — 2026-11-27 cron (08:00 AM + 13:00 PM + 15:00 PM2 slots), ribbonbow123.
+  All articles published and live (HTTP 200); LOCAL-ONLY = 0; nothing pending.
+
+## 2026-11-27 15:00 slot (additional publish)
+
+- Article: `blog-ribbon-oem-colour-fastness-washing-shrinkage-dimensional-stability-performance-specification-brand-procurement-guide-2026-11-27-pm2.html`
+  — "Ribbon Colour Fastness and Shrinkage Performance Specification" (~4,436 words, 8 FAQ)
+- `publish_guard.py check` → 899 html scanned, **0 error**; sitemap 898 locs / 898 unique / 1 host.
+- `publish_guard.py push --from-status` → **ok=5 skipped=0 failed=0**.
+- `reconcile_remote.py` → **LOCAL-ONLY = 0**.
+- Live verification: article HTTP 200; `blog.html` / `en-blog.html` / `index.html` / `sitemap.xml` HTTP 200
+  and each contain the new slug.
+- Local git commit: `886d5ad`.
+- Transient: article returned 404 for ~1 min right after push (Pages deploy lock contention,
+  occurrence #27) while the blob was already on the remote tree; resolved itself, `verify` confirmed live 200.
 
 ## 2026-11-27 cron run
 
