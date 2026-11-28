@@ -144,3 +144,37 @@ Consider adding an `ET.fromstring()` assertion to `check_sitemap()`.
   workflow). GSC sitemap submission for 2026-11-24 may therefore be missing — harmless for
   crawl discovery (the sitemap is served live and linked from robots.txt) but worth a manual
   GSC ping if the next slot reports a stale `last seen`.
+
+## 2026-11-28 07:00 slot — SEO daily learning + site diagnosis
+
+### Site diagnosis
+- `ribbonbow123.com`: full 869-article local audit → 0 missing title / description /
+  canonical / og:title / JSON-LD / H1!=1. **1 issue found: 6 pairs of live pages shared
+  identical `<title>` (keyword cannibalization).**
+- `smithribbon.com`: 717-article local audit → 0 issues (no duplicate titles).
+- `www.yesribbon.com` (WordPress): head complete, 12 schema types, hreflang en/zh-CN/x-default,
+  24/24 images with alt. No `<link rel="sitemap">` — expected for WP (Yoast/RankMath index),
+  not a defect.
+
+### Fix applied
+- Differentiated `<title>` + `og:title` + `twitter:title` on the second page of each of the
+  6 duplicate-title pairs. Canonical + H1 untouched (self-referencing / already distinct).
+- Post-fix audit: **remaining duplicate titles = 0** across 869 articles.
+
+### Deploy
+- Commit `f56ed08` → merge `62cec29` → push `b8ec07e..62cec29`.
+- `Deploy to GitHub Pages` workflow triggered on `62cec29` and completed successfully.
+- **Live verified 6/6** — new titles served, `last-modified: 2026-11-28 23:12:46`.
+- Note: during the deployment window the site served a **mixed revision** (og:title new,
+  `<title>` old). This is the normal Pages/CDN propagation lag, **not** a push failure —
+  wait for the workflow to complete before re-checking.
+
+### Outstanding (pre-existing, NOT introduced by this push)
+- `seo-sitemap-submit.yml` fails on **every** push, including the previously successful
+  deploy `b8ec07e`. Likely `GCS_SERVICE_ACCOUNT_KEY` secret expired/invalid.
+  Impact: automatic sitemap ping to Google Search Console is broken — crawl discovery
+  relies on the served sitemap + robots.txt instead. Worth a separate fix; would speed up
+  indexing of new articles.
+- `smithribbon.com` sitemap lists `https://smithribbon.com/index.html` as a separate URL
+  alongside the bare domain. Minor duplicate-URL risk; left unchanged (low impact,
+  change risk > benefit).
