@@ -1,7 +1,27 @@
 # Pending Manual Push
 
-- **Status**: ✅ CLEARED — 2026-11-27 cron (08:00 AM + 13:00 PM + 15:00 PM2 slots), ribbonbow123.
+- **Status**: ✅ CLEARED — 2026-11-28 cron (08:00 AM + 13:00 PM slots), ribbonbow123.
   All articles published and live (HTTP 200); LOCAL-ONLY = 0; nothing pending.
+
+## 2026-11-28 cron run (AM + PM slots)
+
+- **Articles published**:
+  - AM `blog-ribbon-oem-selvage-edge-trimming-cut-edge-finishing-fraying-linting-hem-sealing-edge-tape-woven-edge-tape-brand-procurement-guide-2026-11-28-am.html`
+    — "Ribbon Selvage and Edge Trimming Quality Specification" (~4,845 words, 8 FAQ)
+  - PM `blog-ribbon-oem-lab-dip-and-production-sample-approval-gates-why-colour-approvals-fail-designer-brand-approval-workflow-sign-off-tolerance-limits-brand-procurement-guide-2026-11-28-pm.html`
+    — "Lab Dip and Production Sample Approval: Why Colour Approvals Fail" (~5,002 words, 8 FAQ)
+- `publish_guard.py check` → 901 html scanned, **0 error**; sitemap 900 locs / 900 unique / 1 host.
+- `publish_guard.py push --from-status` → AM **ok=5 failed=0**, PM **ok=5 failed=0**.
+- `publish_guard.py verify` → both present on remote tree, but live 404 →
+  **Pages deploy lock contention** (occurrence #28 / #29, same root cause as 11-24, 11-27).
+  Fix: queue-drain wait → single `workflow_dispatch` of `deploy.yml` on `ref: main` → both articles HTTP 200.
+  Tools: `/workspace/tools/rb_pages_rebuild_1128_am.py`, `/workspace/tools/rb_pages_rebuild_1128_pm.py`.
+- `reconcile_remote.py` → **LOCAL-ONLY = 0** (REMOTE-ONLY = 28 legacy `_body_*` build artifacts, harmless).
+- Live verification: both article URLs HTTP 200; `blog.html` / `en-blog.html` / `index.html` / `sitemap.xml` HTTP 200
+  and each contain the 2026-11-28 slugs.
+- Generators: `/workspace/tools/gen_rb_2026-11-28-am.py`, `/workspace/tools/gen_rb_2026-11-28-pm.py`;
+  wiring: `/workspace/tools/wire_rb_2026-11-28.py --slot am|pm`.
+
 
 ## 2026-11-27 15:00 slot (additional publish)
 
