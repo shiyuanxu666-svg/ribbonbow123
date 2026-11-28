@@ -1,7 +1,26 @@
 # Pending Manual Push
 
-- **Status**: ✅ CLEARED — 2026-11-28 cron (08:00 AM + 13:00 PM slots), ribbonbow123.
+- **Status**: ✅ CLEARED — 2026-11-28 cron (08:00 AM + 13:00 PM + 15:00 PM2 slots), ribbonbow123.
   All articles published and live (HTTP 200); LOCAL-ONLY = 0; nothing pending.
+
+## 2026-11-28 15:00 slot (PM2) — additional publish
+
+- Article: `blog-ribbon-oem-static-blocking-anti-static-finishing-crease-set-recovery-surface-resistance-dust-attraction-hygiene-handling-brand-procurement-guide-2026-11-28-pm2.html`
+  — "Ribbon Static, Blocking and Anti-Static Handling Specification" (~4,736 words, 8 FAQ)
+- `publish_guard.py check` → 902 html scanned, **0 error**; sitemap 901 locs / 901 unique / 1 host; sitemap XML parses OK.
+- Push note: the first `publish_guard.py push` invocation reported 5× HTTP 404 on the Contents API PUT.
+  Root cause was **transient**, not a script defect — a subsequent identical PUT for the article returned **201**.
+  The `publish_guard` retry loop treats a non-409, non-200/201 response as terminal, so a transient failure
+  aborts the whole batch. **Mitigation used:** `/workspace/tools/push_rb_1128_pm2.py` — retries the PUT
+  (up to 4 attempts, 2–4 s backoff) and then verifies every file's bytes against the remote `main` tree.
+  Result: `ok=4 skipped=1 failed=0`, all 5 files **MATCH** on remote.
+- Live verification: article HTTP 200; `index.html` / `blog.html` / `en-blog.html` / `sitemap.xml` HTTP 200
+  and each contains the new slug exactly once.
+- Generators: `/workspace/tools/gen_rb_2026-11-28-pm2.py`; wiring: `/workspace/tools/wire_rb_2026-11-28-pm2.py`.
+- **Wiring gotcha fixed**: `en-blog.html` uses a bare `<ul>` inside `<nav>`, not `<ul class="nav-links">`
+  like `index.html`. The first wire run failed with "en-blog.html: no nav-links anchor found" *after*
+  already writing blog.html and index.html — i.e. it left the repo half-wired. `wire_rb_2026-11-28-pm2.py`
+  now tries both anchor shapes and is idempotent, so a re-run completes the missing page.
 
 ## 2026-11-28 cron run (AM + PM slots)
 
