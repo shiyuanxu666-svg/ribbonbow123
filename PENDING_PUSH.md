@@ -1,7 +1,31 @@
 # Pending Manual Push
 
-- **Status**: ✅ CLEARED — 2026-11-28 cron (08:00 AM + 13:00 PM + 15:00 PM2 slots), ribbonbow123.
+- **Status**: ✅ CLEARED — 2026-11-29 cron (08:00 AM + 13:00 PM slots), ribbonbow123.
   All articles published and live (HTTP 200); LOCAL-ONLY = 0; nothing pending.
+
+## 2026-11-29 cron run (AM + PM slots)
+
+- **Articles published**:
+  - AM `blog-ribbon-oem-pilling-fuzzing-surface-abrasion-resistance-pile-float-yarn-separation-martindale-ici-brush-rub-flex-test-specification-brand-procurement-guide-2026-11-29-am.html`
+    — "Ribbon Pilling, Fuzzing and Surface Abrasion Resistance Specification" (~4,799 words, 9 FAQ)
+  - PM `blog-ribbon-oem-heat-seal-bonding-seal-temperature-window-dwell-time-pressure-peel-strength-sealed-seam-blocking-ultrasonic-heat-stake-compatibility-brand-procurement-guide-2026-11-29-pm.html`
+    — "Ribbon Heat-Seal and Bonding Performance Specification" (~5,007 words, 9 FAQ)
+- Topic separation: AM = pilling / fuzzing / surface abrasion of the ribbon base (Martindale,
+  ICI, flex, snag methods). PM = heat-seal & bonding performance (seal temperature window,
+  dwell, pressure, peel strength, seal blocking, ultrasonic). Both are new angles not covered
+  by the 11-10 → 11-28 series.
+- `publish_guard.py check` → 904 html scanned, **0 error**; sitemap 903 locs / 903 unique / 1 host.
+- `publish_guard.py push --from-status` → **ok=6 skipped=0 failed=0** (both articles + blog.html +
+  index.html + en-blog.html + sitemap.xml).
+- `publish_guard.py verify` → both blobs present on remote tree, but live 404 →
+  **Pages deploy lock contention** (occurrence #30, same root cause as 11-24, 11-27, 11-28).
+  Fix: queue-drain wait → single `workflow_dispatch` of `deploy.yml` on `ref: main` → both articles HTTP 200.
+  Tool: `/workspace/tools/rb_pages_rebuild_1129.py`.
+- `reconcile_remote.py` → **LOCAL-ONLY = 0** (REMOTE-ONLY = 30 legacy `_body_*` build artifacts, harmless).
+- Live verification: both article URLs HTTP 200; `blog.html` / `en-blog.html` / `index.html` /
+  `sitemap.xml` HTTP 200 and each contains both 2026-11-29 slugs exactly once.
+- Generators: `/workspace/tools/gen_rb_2026-11-29-am.py`, `/workspace/tools/gen_rb_2026-11-29-pm.py`;
+  wiring: `/workspace/tools/wire_rb_2026-11-29.py --slot both`.
 
 ## 2026-11-28 15:00 slot (PM2) — additional publish
 
