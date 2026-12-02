@@ -12,9 +12,14 @@ on:
         required: false
         default: 'https://ribbonbow123.com'
 
+permissions:
+  contents: read
+
 jobs:
   submit-sitemap:
     runs-on: ubuntu-latest
+    # 绝不因 sitemap 提交失败而阻塞部署
+    continue-on-error: true
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
@@ -25,7 +30,7 @@ jobs:
           python-version: '3.11'
 
       - name: 📦 Install google-auth
-        run: pip install google-auth requests httpx
+        run: pip install --quiet google-auth requests httpx
 
       - name: 🚀 Submit sitemap via GSC API
         env:
@@ -33,59 +38,69 @@ jobs:
           SITE_URL: ${{ github.event.inputs.site_url || 'https://ribbonbow123.com' }}
         run: |
           python << 'EOF'
-import os
-import requests
-from google.auth.transport.requests import Request
-from google.oauth2 import service_account
-import json
+          import os, sys, json, urllib.request, urllib.error
 
-SITE_URL = os.environ.get("SITE_URL", "https://ribbonbow123.com")
-SITEMAP_URL = f"{SITE_URL}/sitemap.xml"
-CREDS = os.environ.get("GCS_SERVICE_ACCOUNT_KEY")
+          SITE_URL = os.environ.get("SITE_URL", "https://ribbonbow123.com").rstrip('/')
+          SITEMAP_URL = f"{SITE_URL}/sitemap.xml"
+          CREDS = os.environ.get("GCS_SERVICE_ACCOUNT_KEY")
 
-if not CREDS:
-    print("⚠️  GCS_SERVICE_ACCOUNT_KEY secret not set.")
-    print("   To enable auto-submit:")
-    print("   1. Go to https://console.cloud.google.com")
-    print("   2. Create a Service Account with 'Search Console API' access")
-    print("   3. Download the JSON key")
-    print("   4. Add it as a GitHub Secret: Settings → Secrets → Actions → New secret")
-    print("      Name: GCS_SERVICE_ACCOUNT_KEY")
-    print("      Value: (paste the entire JSON)")
-    print("")
-    print("✅ Running fallback: ping Google webmaster URL directly...")
-    ping_url = f"https://www.google.com/ping?sitemap={SITEMAP_URL}"
-    r = requests.get(ping_url, timeout=10)
-    print(f"   Google ping status: {r.status_code}")
-    exit(0)
+          def ok(msg):   print(f"✅ {msg}")
+          def warn(msg): print(f"⚠️  {msg}")
 
-# Full GSC API submission
-creds_dict = json.loads(CREDS)
-SCOPES = ['https://www.googleapis.com/auth/webmasters']
-credentials = service_account.Credentials.from_service_account_info(creds_dict, scopes=SCOPES)
+          # --- 0. sanity: is the sitemap reachable? ---
+          reachable = False
+          try:
+              req = urllib.request.Request(SITEMAP_URL, headers={'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)'})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  body = r.read(4000).decode('utf-8', 'ignore')
+                  reachable = (r.status == 200 and '<urlset' in body)
+                  ok(f"sitemap reachable ({r.status}, {len(body)}+ bytes) -> {SITEMAP_URL}")
+          except Exception as e:
+              warn(f"sitemap NOT reachable: {type(e).__name__}: {e}")
 
-# Build GSC API endpoint
-site_url_escaped = requests.utils.quote(SITE_URL, safe='')
-api_url = f"https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
+          # --- 1. no credentials -> report clearly, do NOT fail the run ---
+          if not CREDS:
+              warn("GCS_SERVICE_ACCOUNT_KEY secret not set - skipping API submission.")
+              warn("  To enable auto-submit:")
+              warn("  1. Google Cloud Console -> create a Service Account with Search Console API access")
+              warn("  2. Download the JSON key")
+              warn("  3. Repo Settings -> Secrets -> Actions -> New secret")
+              warn("     Name: GCS_SERVICE_ACCOUNT_KEY   Value: (entire JSON)")
+              warn("")
+              warn("NOTE: the legacy 'www.google.com/ping?sitemap=' endpoint was retired by")
+              warn("      Google and now resets the connection - it is intentionally NOT used here.")
+              warn("      Sitemap discovery works via robots.txt + Search Console anyway.")
+              sys.exit(0)
 
-payload = {
-    "inspectionUrl": SITEMAP_URL,
-    "siteUrl": site_url_escaped,
-}
+          # --- 2. GSC API submission ---
+          try:
+              from google.auth.transport.requests import Request
+              from google.oauth2 import service_account
+              import requests
 
-headers = {"Authorization": f"Bearer {credentials.token}", "Content-Type": "application/json"}
-response = requests.post(api_url, json=payload, headers=headers)
-print(f"GSC API response: {response.status_code}")
-print(response.text[:500])
+              SCOPES = ['https://www.googleapis.com/auth/webmasters']
+              creds = service_account.Credentials.from_service_account_info(
+                  json.loads(CREDS), scopes=SCOPES)
+              creds.refresh(Request())
 
-# Also submit via sitemap submission endpoint
-submit_url = f"https://searchconsole.googleapis.com/v1/sites/{site_url_escaped}/sitemaps"
-submit_data = {"sitemapUrl": SITEMAP_URL}
-r2 = requests.post(submit_url, json=submit_data, headers=headers)
-print(f"Sitemap submit response: {r2.status_code}")
-EOF
+              site_url_escaped = requests.utils.quote(SITE_URL, safe='')
+              headers = {"Authorization": f"Bearer {creds.token}", "Content-Type": "application/json"}
+
+              submit_url = f"https://searchconsole.googleapis.com/v1/sites/{site_url_escaped}/sitemaps"
+              r2 = requests.post(submit_url, json={"sitemapUrl": SITEMAP_URL},
+                                 headers=headers, timeout=60)
+              ok(f"sitemap submit -> {r2.status_code}")
+              print(r2.text[:500])
+              if r2.status_code >= 400:
+                  warn(f"submission returned {r2.status_code} (sitemaps are still discovered via robots.txt)")
+          except Exception as e:
+              warn(f"GSC submission error (non-fatal): {type(e).__name__}: {e}")
+          finally:
+              sys.exit(0)
+          EOF
 
       - name: 🔔 Notify completion
+        if: always()
         run: |
-          echo "✅ Sitemap submission complete!"
+          echo "✅ Sitemap submission step finished."
           echo "   Check results at: https://search.google.com/search-console/sitemaps"
