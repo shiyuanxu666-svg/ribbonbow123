@@ -2,6 +2,21 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# Scaffolding / body-fragment scratch files - not indexable content (added 2026-12-06)
+Disallow: /_body_
+Disallow: /_data_
+Disallow: /_scratch_
+Disallow: /_backup_
+Disallow: /_content_
+Disallow: /_gen_
+Disallow: /_article_
+Disallow: /_html_
+Disallow: /_blog_
+Disallow: /_product_
+Disallow: /_faq_
+Disallow: /_case_
+Disallow: /_service_
+
 # Explicitly allow AI crawlers (RAG / AI Overviews optimization, 2026-07)
 # Reference: Ahrefs - Retrieval Augmented Generation (RAG) Explained
 User-agent: GPTBot
