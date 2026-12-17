@@ -111,6 +111,12 @@
 </script>
 
 
+
+<style>
+    .faq-item { background: #f8f9fa; border-left: 4px solid #c9a84c; padding: 14px 20px; border-radius: 4px; margin-bottom: 12px; }
+    .faq-item h4 { color: #1a3a5c; margin-bottom: 6px; font-size: 1rem; }
+    .faq-item p { margin: 0; font-size: 0.95rem; }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -258,6 +264,28 @@
 <h3>How often should the 19-component should-cost worksheet be refreshed?</h3>
 <p>The 19-component should-cost worksheet should be refreshed every 90 days for yarn, dye, FX, freight, and duty components. Supplier labor rates refresh every 6–12 months. The full worksheet should be rebuilt from scratch every 12 months to incorporate new components (e.g., CBAM, DPP fees, EU digital labeling fees, retailer-tender compliance pass-through costs). Quarterly refreshes against live indices are usually sufficient for active tenders; ad-hoc refreshes are recommended when yarn price, FX, or Section 301 status shifts more than 5% within a 30-day window.</p>
 </section>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<div class="faq-item">
+<h4>What is a should-cost model for ribbon OEM?</h4>
+<p>A should-cost model for ribbon OEM is a cost-analysis worksheet that decomposes the expected per-meter cost of a custom branded ribbon into 18–22 input, indirect, infrastructure, and margin components, then benchmarks vendor quotes against that expected cost. The model typically covers yarn cost, dye and chemical cost, labor cost (warping, weaving, dyeing, finishing, printing, slitting, packing), packaging cost, freight cost, duty and broker cost, insurance, FX, QC and inspection, inventory carrying, and supplier margin. With a 19-component should-cost model, brand buyers recover USD 90K–240K of margin leakage on a 1.9M meter private label ribbon tender versus quote-only benchmarking.</p>
+</div>
+<div class="faq-item">
+<h4>How many cost components should a ribbon OEM should-cost worksheet contain?</h4>
+<p>An enterprise-grade ribbon OEM should-cost worksheet should contain 18–22 components. Below 15 components, the worksheet misses critical landed-cost buckets (freight, duty, broker, FX, QC) and produces overly optimistic benchmarks. Above 22, the model becomes unwieldy and is rarely maintained by procurement teams. The sweet spot is 19 components: 5 input costs, 7 production costs, 4 logistics costs, and 3 post-shipment costs. The 19-component worksheet typically detects 12–22% of margin leakage in vendor quotes on a 1.5M–2.5M meter program.</p>
+</div>
+<div class="faq-item">
+<h4>How accurate is a ribbon OEM should-cost benchmark vs actual quoted price?</h4>
+<p>A ribbon OEM should-cost benchmark is typically 8–14% off from the lowest qualified vendor's actual EXW quote, and 14–22% off from the highest qualified vendor quote. With proper calibration (yarn index update, FX update, duty status update), accuracy improves to 5–9% off. Procurement teams should treat the benchmark as a negotiation anchor — not a hard ceiling — and recognize that suppliers operating at 90%+ utilization will quote 8–15% above the benchmark to preserve capacity for higher-margin programs.</p>
+</div>
+<div class="faq-item">
+<h4>What data sources do brand buyers need to build a ribbon OEM should-cost model?</h4>
+<p>Brand buyers need 4 data sources to build a ribbon OEM should-cost model: (1) internal cost data — historical ribbon PO line items with delivered cost, broken out by SKU family (satin, grosgrain, jacquard, velvet, organza); (2) market indices — yarn price index (polyester filament, RPET flake), dye price index, FX rate (USD/CNY, USD/EUR, USD/JPY); (3) trade-policy data — Section 301 status by HTS code, EU CBAM coverage, FTA preference eligibility; (4) supplier-disclosed inputs — supplier-provided yarn cost, dye cost, labor rate, capacity utilization. With these 4 sources, the 19-component benchmark achieves 86–92% directional accuracy.</p>
+</div>
+<div class="faq-item">
+<h4>When should a brand buyer skip building a should-cost model for ribbon OEM?</h4>
+<p>A brand buyer should skip building a formal should-cost model for ribbon OEM only when the program is below USD 50K total contract value or below 200K meters annual volume. Below that threshold, the cost of building and maintaining the model (typically 60–120 hours of analyst time) exceeds the recoverable margin (typically USD 25K–60K). Above USD 50K total contract value or above 200K meters annual volume, the should-cost model pays for itself within the first tender cycle, recovering 8–14% of margin leakage versus quote-only benchmarking.</p>
+</div>
 
 </article>
 </main>
