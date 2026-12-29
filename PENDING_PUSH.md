@@ -1,7 +1,23 @@
 # Pending Manual Push
 
-- **Status**: ✅ CLEARED — 2026-11-29 cron (08:00 AM + 13:00 PM slots), ribbonbow123.
+- **Status**: ✅ CLEARED — 2026-12-29 cron (08:00 AM + 13:00 PM slots), ribbonbow123.
   All articles published and live (HTTP 200); LOCAL-ONLY = 0; nothing pending.
+
+## 2026-12-29 cron run (AM + PM slots)
+
+- **Articles published**:
+  - AM `blog-private-label-ribbon-oem-custom-packaging-programme-brief-to-shipment-sample-ladder-artwork-approval-moq-lead-time-brand-procurement-guide-2026-12-29-am.html`
+    — "Private Label Ribbon and OEM Custom Packaging: A Practical Brief-to-Shipment Programme Guide for Brand Buyers" (~6,789 words, 8 FAQ)
+  - PM `blog-ribbon-landed-cost-analysis-unit-price-comparison-material-decorations-freight-duty-supplier-selection-total-cost-of-ownership-brand-procurement-guide-2026-12-29-pm.html`
+    — "Ribbon Cost Analysis and Supplier Selection: How to Compare Quotes on Total Cost Rather Than Unit Price" (~6,420 words, 8 FAQ)
+- Topic separation: AM = private label / OEM custom packaging programme (12-field brief, sample ladder, artwork vs colour approval gates, MOQ & lead-time interaction, change control, shipment documentation). PM = cost analysis / supplier selection (7-element landed cost model, duty & classification, selection criteria beyond price, MOQ vs amortised setup, value engineering, sourcing records). Both distinct from the 12-28 PM thickness-gauge article and the 12-25 PM supplier-RFQ article.
+- `publish_guard.py check` → 960 html scanned, **0 error**; sitemap 958 locs / 958 unique / 1 host.
+- `publish_guard.py push --from-status` → **ok=6 skipped=0 failed=0** (both articles + blog.html + en-blog.html + index.html + sitemap.xml).
+- `publish_guard.py verify` → both blobs present on remote tree; live initially 404 → **Pages deploy lock / CDN propagation lag** (same root cause as the 11-24 → 11-30 series). Fix: queue-drain wait → single `workflow_dispatch` of `deploy.yml` on `ref: main` → both articles HTTP 200. Tool: `/workspace/tools/rb_pages_rebuild_1229.py`.
+- `reconcile_remote.py` → **LOCAL-ONLY = 0** (REMOTE-ONLY = 785 legacy `_backup_*` / `_body_*` build artifacts, harmless).
+- Live verification: both article URLs HTTP 200; `blog.html` / `en-blog.html` / `index.html` / `sitemap.xml` HTTP 200 and each contains both 2026-12-29 slugs.
+- Generators: `/workspace/tools/gen_rb_2026-12-29-am.py`, `/workspace/tools/gen_rb_2026-12-29-pm.py`; wiring: `/workspace/tools/wire_rb_2026-12-29.py`.
+- Remote commit: `d0a5d298e2` — "Add 2026-12-29 B2B articles: private label OEM packaging programme (AM) and ribbon landed cost analysis / supplier selection (PM)…"
 
 ## 2026-11-29 cron run (AM + PM slots)
 
